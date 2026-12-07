@@ -1,4 +1,5 @@
-theme="catppuccin_macchiato"
+theme="colors"
+
 [editor]
 cursorline = true
-
+auto-format = true

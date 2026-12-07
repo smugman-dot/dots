@@ -28,8 +28,8 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
-local terminal    = "foot"
-local fileManager = "thunar"
+local terminal    = "uwsm app -- foot"
+local fileManager = "uwsm app -- thunar"
 local browser     = "uwsm app -- brave-origin"
 local menu        = 'rofi -show drun -run-command "uwsm app -- {cmd}"'
 
@@ -47,14 +47,13 @@ local menu        = 'rofi -show drun -run-command "uwsm app -- {cmd}"'
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
 hl.on("hyprland.start", function ()
-    hl.exec_cmd("stash watch")
-    hl.exec_cmd("awww-daemon")
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE")
-    hl.exec_cmd("systemctl --user start dmemcg-booster-user.service hyprland-focused-booster.service")
-    hl.exec_cmd("gsr-ui")
-    hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
-    hl.exec_cmd("gnome-keyring-daemon --start --components=secrets,ssh")
+    hl.exec_cmd("uwsm app -- stash watch &")
+    hl.exec_cmd("uwsm app -- awww-daemon &")
+    hl.exec_cmd("uwsm app -- waybar &")
+    hl.exec_cmd("uwsm app -- gsr-ui &")
+    
+    hl.exec_cmd("systemctl --user start hyprpolkitagent")
+    hl.exec_cmd("/usr/lib/pam_kwallet_init &")
 end)
 
 -------------------------------

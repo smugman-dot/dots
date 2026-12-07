@@ -19,13 +19,10 @@
 # -----------------------------------------------------------------------------
 # [1] ENVIRONMENT VARIABLES & PATH
 # -----------------------------------------------------------------------------
-export TERMINAL='kitty'
+export TERMINAL='foot'
 export EDITOR='helix'
 export VISUAL='helix'
-export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$PATH"
-export QT_QPA_PLATFORM=wayland
-export QT_QPA_PLATFORMTHEME=qt5ct
-export QT_STYLE_OVERRIDE=kvantum
+export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$PATH:/opt/cuda/bin:$HOME/.npm-global/bin"
 export LIBVA_DRIVER_NAME=nvidia
 
 # Compilation Optimization: Use ALL available processing units
@@ -86,10 +83,6 @@ setopt GLOB_DOTS            # Include dotfiles (e.g., .config) in globbing resul
 setopt NO_CASE_GLOB         # Perform case-insensitive globbing.
 setopt AUTO_PUSHD           # Automatically push directories onto the directory stack.
 setopt PUSHD_IGNORE_DUPS    # Don't push duplicate directories onto the stack.
-
-# --- Vi Mode Keybindings ---
-bindkey -v
-export KEYTIMEOUT=1 # 10ms transition delay (instant mode switching)
 
 # --- Neovim Integration ---
 # Press 'v' in normal mode to edit the current command string in Neovim
